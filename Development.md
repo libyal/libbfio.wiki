@@ -1,4 +1,4 @@
-# Examples of C/C++ development with libbfio
+# C/C++ development
 The following examples require the following headers to be included:
 ```
 #include <stdlib.h>
