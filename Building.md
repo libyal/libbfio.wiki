@@ -90,7 +90,7 @@ libbfio/.libs/cygbfio-0.dll
 
 ### Using the DLL
 Make sure you use define LIBBFIO_DLL_IMPORT before including <libbfio.h>.
-* *TODO describe dependencies*
+* **TODO describe dependencies**
 
 ## Mac OS X
 ### Universal binary
@@ -236,7 +236,7 @@ make
 ## Using the DLL
 Make sure you use define LIBBFIO_DLL_IMPORT before including <libbfio.h>.
 
-* *TODO describe dependencies*
+* **TODO describe dependencies**
 
 ## Troubleshooting
 While running make I get an error similar to the following:
