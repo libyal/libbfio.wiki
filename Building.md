@@ -27,6 +27,30 @@ This will create the source directory:
 libbfio-<version>
 ```
 
+## Git
+**Note that the git repository holds the development version of the source code.**
+
+**If you are not developing it is recommended that you download a source package instead.**
+
+To retrieve the source from the git repository make sure to install: git, aclocal, autoconf, automake, autopoint, gettextize, libtoolize and pkg-config.
+
+To download and prepare the source for building run:
+```
+git clone https://github.com/libyal/libbfio.git
+cd libbfio/
+./synclibs.sh
+./autogen.sh
+```
+
+The source from the git repository will not work without synchronizing the library dependencies "./synclibs.sh" and having the autotools generate the necessary files "./autogen.sh".
+
+### Mac OS X
+On Mac OS X the XCode command line tools no longer provide the autotools you can obtain them e.g. via [MacPorts](https://www.macports.org/).
+Install the following packages:
+```
+sudo port install autoconf automake gettext libtool pkgconfig
+```
+
 # Using GNU Compiler Collection (GCC)
 
 Before you build the libbfio source code using the GNU Compiler Collection (GCC) you'll need to have compilation and build tools installed.
@@ -80,6 +104,7 @@ If you want to use Cygwin to build libbfio make sure to have the following packa
 * libiconv
 * libtool
 * make
+* pkg-config
 
 
 After following the GNU Compiler Collection (GCC) build instructions you should end up with the following DLL:
@@ -90,14 +115,13 @@ libbfio/.libs/cygbfio-0.dll
 
 ### Using the DLL
 Make sure you use define LIBBFIO_DLL_IMPORT before including <libbfio.h>.
-* **TODO describe dependencies**
+
+To be able to use the DLL on other systems than the build system you'll also need to provide:
+* cygwin1.dll
 
 ## Mac OS X
 ### Universal binary
 With XCode you can build a Mac OS X universal binary to run on multiple architectures. The supported architectures and exact command differs per version of Mac OS X.
-
-### libtoolize
-If you find that libtoolize is missing use glibtoolize instead.
 
 #### Mac OS X 10.4
 E.g. on Mac OS X 10.4 to build an PPC and Intel 32-bit multi binary, run the following commands:
@@ -128,6 +152,9 @@ LDFLAGS="-Wl,-syslibroot,/Applications/Xcode.app/Contents/Developer/Platforms/Ma
 make
 make install
 ```
+
+### libtoolize
+If you find that libtoolize is missing use glibtoolize instead.
 
 ## Sun Solaris
 To build libbfio on Sun Solaris make sure that /usr/ccs/bin and /usr/sfw/bin are defined in the PATH environment variable.
@@ -236,7 +263,8 @@ make
 ## Using the DLL
 Make sure you use define LIBBFIO_DLL_IMPORT before including <libbfio.h>.
 
-* **TODO describe dependencies**
+To be able to use the DLL on other systems than the build system you'll also need to provide:
+* libgcc_s_dw2-1.dll (or equivalent)
 
 ## Troubleshooting
 While running make I get an error similar to the following:
@@ -257,6 +285,9 @@ Version 2010 is able to convert these files into its newer versions.
 The Microsoft Visual Studio express version is sufficient.
 Note that if you want to build 64-bit version with the express version you'll need at least 2010.
 Also see the section: Microsoft Visual Studio 2010 express and 64-bit compilation.
+
+Note that if you want to build libbfio from source checked out of git with Visual Studio make sure the autotools are able to make a distribution package of libbfio before trying to build it.
+You can create distribution package by running: "make dist".
 
 
 ## Verbose and debug output
@@ -309,7 +340,8 @@ msbuild msvscpp\libbfio.sln /p:Configuration=Release;Platform=Win32
 ## Using the DLL
 Make sure you use define LIBBFIO_DLL_IMPORT before including <libbfio.h>.
 
-On other systems than the build system you'll also need to install the Visual Studio Redistributable package for the DLL to run.
+To be able to use the DLL on other systems than the build system you'll also need to provide:
+* the Microsoft Visual C++ Run-Time DLL (part of the Visual C++ Redistributable package)
 
 ## 64-bit with Microsoft Visual Studio express
 To build a 64-bit version of libbfio with Microsoft Visual Studio
@@ -358,6 +390,8 @@ To build libbfio using the Debian package tools make sure you have the following
 ```
 sudo apt-get install build-essential debhelper fakeroot autotools-dev []
 ```
+
+If you downloaded the source using git make sure to run ./configure at least once to generate the dpkg packaging files.
 
 To build the Debian packages change into the source directory and run:
 ```
