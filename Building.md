@@ -33,6 +33,7 @@ libbfio-<version>
 ```
 
 ## Git
+
 **Note that the git repository holds the development version of the source code.**
 
 **If you are not developing it is recommended that you download a source distribution package instead.**
@@ -58,12 +59,21 @@ cd libbfio/
 The source from the git repository will not work without synchronizing the library dependencies "./synclibs.sh" and having the autotools generate the necessary files "./autogen.sh".
 
 ### Debian/Ubuntu
+
 On Debian based Linux distributions such as Ubuntu install the following packages:
 ```
 sudo apt install git autoconf automake autopoint libtool pkg-config
 ```
 
+### Fedora
+
+On Fedora based Linux distributions install the following packages:
+```
+sudo dnf install git autoconf automake gettext-devel libtool pkg-config
+```
+
 ### macOS
+
 On macOS the XCode command line tools no longer provide the autotools you can obtain them e.g. via [MacPorts](https://www.macports.org/).
 Install the following packages:
 ```
@@ -71,6 +81,7 @@ sudo port install git autoconf automake gettext libtool pkgconfig
 ```
 
 ### Microsoft Visual Studio
+
 Since Microsoft Visual Studio does not come with a Unix shell or equivalent you'll need to use the Windows PowerShell scripts instead:
 ```
 git clone https://github.com/libyal/libbfio.git
@@ -130,7 +141,8 @@ If you want to use Cygwin to build libbfio make sure to have the following packa
 * automake
 * binutils
 * gcc-core
-* gettext
+* gcc-g++
+* gettext-devel
 * libiconv
 * libtool
 * make
@@ -212,49 +224,6 @@ libbfio/.libs/libbfio-1.dll
 To install libbfio and tools in the MinGW build tree use:
 ```
 sudo make install
-```
-
-## Using MSYS-MinGW
-MSYS-MinGW provides means to run configure on Windows.
-
-### Installing MSYS-MinGW
-Download mingw-get from http://www.mingw.org/ 
-
-Install mingw-get, you'll only need the command line interface.
-
-More information can be found [here](http://www.mingw.org/wiki/InstallationHOWTOforMinGW).
-
-Start a command prompt and change into the MinGW binaries directory:
-```
-cmd.exe
-cd C:\mingw\bin\
-```
-
-To install the required MinGW and MSYS packages run:
-```
-mingw-get install binutils mingw-runtime w32api libgmp libmpc libiconv pthreads gettext libz gcc-core mingw32-make msys
-```
-
-### Building with MSYS-MinGW
-Start the MSYS shell:
-```
-C:\MinGW\msys\1.0\msys.bat
-```
-
-Make sure the MinGW directory is mounted, otherwise run the following command to mount:
-```
-mkdir /mingw
-mount C:\\MinGW /mingw
-```
-
-**Note: make sure to use the the double \\ and that /mingw has no trailing /**
-
-To build use:
-```
-tar xfv libbfio-alpha-<version>.tar.gz
-cd libbfio-<version>/
-CPPFLAGS=-DWINVER=0x0501 ./configure --prefix=/mingw
-make
 ```
 
 ## Using the DLL
@@ -390,19 +359,22 @@ This will create a subdirectory named vs2010 which contains the Visual Studio
 # Using Debian package tools (DEB)
 
 To build libbfio using the Debian package tools make sure you have the following packages installed:
+
 ```
-sudo apt install build-essential debhelper fakeroot autotools-dev 
+sudo apt install autotools-dev build-essential debhelper dh-autoreconf dh-python fakeroot pkg-config 
 ```
 
 If you downloaded the source using git make sure to run ./configure at least once to generate the dpkg packaging files.
 
 To build the Debian packages change into the source directory and run:
+
 ```
 cp -rf dpkg debian
 dpkg-buildpackage -rfakeroot
 ```
 
 This will create the following files in the parent directory:
+
 ```
 libbfio_<version>-1_<arch>.deb
 libbfio-dev_<version>-1_<arch>.deb
@@ -420,6 +392,7 @@ dpkg-source: error: can't build with source format '3.0 (quilt)': no upstream ta
 ```
 
 This means dpkg-buildpackage cannot find the source distribution package. Make sure it is provided as:
+
 ```
 ../libbfio-<version>.orig.tar.gz
 ```
